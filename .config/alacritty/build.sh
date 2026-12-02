@@ -44,14 +44,16 @@ fi
 # WSL: copy to Windows
 # -----------------------------
 if $IS_WSL; then
-  DST="/mnt/c/Users/$USER/AppData/Roaming/alacritty/alacritty.toml"
+    WINUSER=$(cmd.exe /c "echo %USERNAME%" 2>/dev/null | tr -d '\r')
 
-  mkdir -p "$(dirname "$DST")"
+    DST="/mnt/c/Users/$WINUSER/AppData/Roaming/alacritty/alacritty.toml"
 
-  if [[ ! -f "$DST" ]] || ! cmp -s "$OUT" "$DST"; then
-    cp "$OUT" "$DST"
-    echo "[alacritty] copied to Windows ✅"
-  else
-    echo "[alacritty] Windows config unchanged"
-  fi
+    mkdir -p "$(dirname "$DST")"
+
+    if [[ ! -f "$DST" ]] || ! cmp -s "$OUT" "$DST"; then
+        cp "$OUT" "$DST"
+        echo "[alacritty] copied to Windows ✅"
+    else
+        echo "[alacritty] Windows config unchanged"
+    fi
 fi

@@ -241,6 +241,7 @@ if (( $+commands[kubectl] )); then
   alias k='kubectl'
   alias kg='kubectl get'
   alias kd='kubectl delete'
+  alias kdes='kubectl describe'
   alias ka='kubectl get pods -A'
   alias ks='kubectl get svc -A'
   alias kns='kubectl -n kube-system'
@@ -248,6 +249,8 @@ if (( $+commands[kubectl] )); then
 
   kapply() { kubectl apply -f -; }
   kdel()   { kubectl delete -f -; }
+
+  ciliumupgrade() { cilium upgrade -f -; }
 fi
 # }}}
 

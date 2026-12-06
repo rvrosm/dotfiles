@@ -247,9 +247,9 @@ augroup END
 " }}}
 " gopass {{{
 if has("mac")
-  autocmd BufNewFile,BufRead /private/**/gopass** setlocal noswapfile nobackup noundofile shada="" viminfo=""
+  autocmd BufNewFile,BufRead /private/**/gopass** setlocal noswapfile nobackup noundofile viminfo=""
 else
-  autocmd BufNewFile,BufRead /dev/shm/gopass* setlocal noswapfile nobackup noundofile shada="" viminfo=""
+  autocmd BufNewFile,BufRead /dev/shm/gopass* setlocal noswapfile nobackup noundofile viminfo=""
 endif
 " gopass }}}
 " Settings }}}
